@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<title>OVERLAY X // Telemetry</title>
+<style>
+:root{--bg:#050b16;--panel:rgba(9,23,42,.82);--line:rgba(64,211,255,.22);--cyan:#55e5ff;--blue:#648dff;--muted:#8aa5bd;--text:#e9f7ff;--green:#65ffc2;--pink:#ff62c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12345a 0%,#071426 42%,var(--bg) 78%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(85,229,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(85,229,255,.025) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent)}
+header{max-width:1100px;margin:auto;padding:24px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;letter-spacing:.2em;font-size:20px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:10px;letter-spacing:.22em;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:11px;letter-spacing:.1em}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff667e;margin-right:7px}.dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}
+main{max-width:1100px;margin:auto;padding:12px 20px 40px}.hero{border:1px solid var(--line);background:linear-gradient(110deg,rgba(22,67,105,.45),rgba(8,20,37,.72));padding:20px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}.hero h1{font-size:clamp(20px,4vw,30px);margin:0;letter-spacing:.08em}.hero p{color:var(--muted);margin:8px 0 0;font-size:12px}.tag{color:var(--cyan);font-size:10px;letter-spacing:.2em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:140px;box-shadow:inset 0 0 25px rgba(48,150,220,.035);position:relative;overflow:hidden}.card:after{content:"";position:absolute;right:-25px;top:-30px;width:90px;height:90px;border:1px solid rgba(85,229,255,.12);border-radius:50%;box-shadow:0 0 0 12px rgba(85,229,255,.025),0 0 0 24px rgba(85,229,255,.02)}
+.label{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}.value{font-size:clamp(25px,4vw,36px);font-weight:750;margin:17px 0 5px;letter-spacing:-.04em}.unit{font-size:12px;color:var(--cyan);font-weight:500}.detail{font-size:11px;color:var(--muted)}.bar{height:4px;background:#1b2c42;border-radius:9px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px var(--cyan)}
+.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section h2{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:600}.section small{color:var(--muted);font-size:10px}
+.wide{grid-column:span 2}.controller{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pad{width:104px;height:104px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(85,229,255,.09),transparent 68%);color:var(--muted);font-size:10px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.key{border:1px solid var(--line);border-radius:8px;min-width:34px;padding:9px;text-align:center;color:var(--muted);font-size:11px}.key.active{color:#06101c;background:var(--cyan);box-shadow:0 0 14px rgba(85,229,255,.5);border-color:var(--cyan)}.axes{color:var(--muted);font-size:11px;line-height:1.8}
+.settings{display:flex;flex-wrap:wrap;gap:8px}.toggle{background:#0b1a2d;border:1px solid var(--line);color:var(--muted);padding:8px 10px;border-radius:8px;font-size:11px;cursor:pointer}.toggle.active{color:var(--cyan);border-color:var(--cyan);background:rgba(85,229,255,.08)}
+footer{text-align:center;color:#58738d;font-size:10px;letter-spacing:.12em;padding:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.wide{grid-column:span 2}}
+@media(max-width:380px){.grid{gap:8px}.card{padding:12px}.value{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">OVERLAY <span>X</span></div><div class="sub">REMOTE PERFORMANCE INTERFACE</div></div><div class="pill"><i class="dot" id="dot"></i><span id="connection">CONNECTING</span></div></header>
+<main>
+<div class="hero"><div><div class="tag">SYSTEM TELEMETRY // LIVE</div><h1>PERFORMANCE MATRIX</h1><p id="gpuName">Waiting for laptop telemetry...</p></div><div class="pill" id="clock">--:--:--</div></div>
+<div class="section"><h2>LIVE METRICS</h2><small>Choose visible modules below</small></div>
+<div class="grid" id="metrics">
+<div class="card metric" data-id="cpu"><div class="label">CPU LOAD</div><div class="value" id="cpu">--<span class="unit"> %</span></div><div class="detail">Processor utilisation</div><div class="bar"><i id="cpuBar"></i></div></div>
+<div class="card metric" data-id="ram"><div class="label">SYSTEM MEMORY</div><div class="value" id="ram">--<span class="unit"> GB</span></div><div class="detail" id="ramDetail">Used / total RAM</div><div class="bar"><i id="ramBar"></i></div></div>
+<div class="card metric" data-id="gpu"><div class="label">GPU LOAD</div><div class="value" id="gpu">--<span class="unit"> %</span></div><div class="detail" id="gpuStatus">GPU utilisation</div><div class="bar"><i id="gpuBar"></i></div></div>
+<div class="card metric" data-id="temp"><div class="label">GPU TEMPERATURE</div><div class="value" id="temp">--<span class="unit"> °C</span></div><div class="detail">Graphics processor</div></div>
+<div class="card metric" data-id="vram"><div class="label">VIDEO MEMORY</div><div class="value" id="vram">--<span class="unit"> MB</span></div><div class="detail" id="vramDetail">Used / total VRAM</div><div class="bar"><i id="vramBar"></i></div></div>
+<div class="card metric" data-id="fps"><div class="label">GAME FPS</div><div class="value" id="fps">N/A</div><div class="detail">PresentMon integration pending</div></div>
+<div class="card metric" data-id="frametime"><div class="label">FRAME TIME</div><div class="value" id="frametime">N/A</div><div class="detail">PresentMon integration pending</div></div>
+<div class="card metric wide" data-id="controller"><div class="label">PHYSICAL CONTROLLER INPUT</div><div class="value" style="font-size:17px" id="padName">NO CONTROLLER</div><div class="controller"><div class="pad" id="stick">LEFT STICK<br>—</div><div><div class="buttons" id="buttons"></div><div class="axes" id="axes">Connect a controller to Windows</div></div></div></div>
+</div>
+<div class="section"><h2>DISPLAY CONFIGURATION</h2><small>Tap to show / hide</small></div>
+<div class="settings" id="settings"></div>
+</main>
+<footer>OVERLAY X // LOCAL SESSION // PROTOTYPE 0.1</footer>
+<script>
+const modules=[["cpu","CPU"],["ram","RAM"],["gpu","GPU"],["temp","GPU TEMP"],["vram","VRAM"],["fps","FPS"],["frametime","FRAME TIME"],["controller","GAMEPAD"]];
+const visible=new Set(["cpu","ram","gpu","temp","vram","fps","frametime","controller"]);
+const settings=document.getElementById("settings");
+modules.forEach(([id,label])=>{let b=document.createElement("button");b.className="toggle active";b.textContent=label;b.onclick=()=>{visible.has(id)?visible.delete(id):visible.add(id);b.classList.toggle("active");document.querySelectorAll('[data-id="'+id+'"]').forEach(x=>x.style.display=visible.has(id)?"":"none")};settings.appendChild(b)});
+function setVal(id,val){document.getElementById(id).innerHTML=val}
+function pct(id,v){document.getElementById(id+"Bar").style.width=(v??0)+"%"}
+function update(d){
+ document.getElementById("dot").classList.add("on");document.getElementById("connection").textContent="LINK ACTIVE";
+ document.getElementById("gpuName").textContent=d.gpu_name||"GPU telemetry unavailable";
+ document.getElementById("clock").textContent=new Date().toLocaleTimeString();
+ setVal("cpu",`${Math.round(d.cpu_percent??0)}<span class="unit"> %</span>`);pct("cpu",d.cpu_percent);
+ setVal("ram",`${d.ram_used_gb??"--"}<span class="unit"> GB</span>`);document.getElementById("ramDetail").textContent=`${d.ram_percent??0}% used / ${d.ram_total_gb??"--"} GB total`;pct("ram",d.ram_percent);
+ setVal("gpu",d.gpu_percent==null?"N/A":`${d.gpu_percent}<span class="unit"> %</span>`);document.getElementById("gpuStatus").textContent=d.status?.gpu||"GPU utilisation";pct("gpu",d.gpu_percent);
+ setVal("temp",d.gpu_temp_c==null?"N/A":`${d.gpu_temp_c}<span class="unit"> °C</span>`);
+ setVal("vram",d.vram_used_mb==null?"N/A":`${d.vram_used_mb}<span class="unit"> MB</span>`);document.getElementById("vramDetail").textContent=d.vram_total_mb?`${d.vram_used_mb} / ${d.vram_total_mb} MB`:"VRAM unavailable";pct("vram",d.vram_total_mb?100*d.vram_used_mb/d.vram_total_mb:0);
+ const c=d.controller||{};document.getElementById("padName").textContent=c.connected?c.name:"NO CONTROLLER DETECTED";
+ document.getElementById("buttons").innerHTML="";
+ ["A","B","X","Y","LB","RB","BACK","START"].forEach((n,i)=>{let el=document.createElement("div");el.className="key"+((c.buttons||[]).includes(i)?" active":"");el.textContent=n;document.getElementById("buttons").appendChild(el)});
+ const ax=c.axes||[];document.getElementById("axes").textContent=c.connected?`Axes: ${ax.map((v,i)=>i+":"+v).join("  ")} | Buttons pressed: ${(c.buttons||[]).length}`:(d.status?.controller||"No controller");
+ document.getElementById("stick").innerHTML=c.connected&&ax.length>=2?`LEFT STICK<br>${ax[0].toFixed(2)}, ${ax[1].toFixed(2)}`:"LEFT STICK<br>—";
+}
+function connect(){const proto=location.protocol==="https:"?"wss":"ws";let ws=new WebSocket(`${proto}://${location.host}/ws`);ws.onopen=()=>{document.getElementById("connection").textContent="LINK ACTIVE";document.getElementById("dot").classList.add("on")};ws.onmessage=e=>{try{update(JSON.parse(e.data))}catch(err){console.error(err)}};ws.onclose=()=>{document.getElementById("connection").textContent="RECONNECTING";document.getElementById("dot").classList.remove("on");setTimeout(connect,1500)};ws.onerror=()=>ws.close()}
+connect();
+</script>
+</body></html>
